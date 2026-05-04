@@ -8,7 +8,10 @@ const pomodoroRoutes = require('./routes/pomodoro');
 const app = express();
 
 // Middleware (CORS orqali Frontend'ga ruxsat berish va JSON formatni o'qish)
-app.use(cors());
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 app.use(express.json());
 
 // Marshrutlarni ulash
